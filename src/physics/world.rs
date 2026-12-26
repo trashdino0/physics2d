@@ -78,21 +78,19 @@ impl World {
             return;
         }
 
-        // 1. Integrate velocity (gravity).
         for body in &mut self.bodies {
             if !body.is_static() {
                 body.velocity += self.gravity * dt;
             }
         }
 
-        // 2. Integrate position.
         for body in &mut self.bodies {
             if !body.is_static() {
                 body.position += body.velocity * dt;
             }
         }
 
-        // 3. Solve contacts. Multiple iterations keep stacks from sinking.
+        // Multiple iterations keep stacks from sinking.
         for _ in 0..SOLVER_ITERATIONS {
             self.solve_bounds();
             self.solve_contacts();
